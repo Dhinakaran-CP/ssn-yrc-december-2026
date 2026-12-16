@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="A student-created SSN Youth Red Cross entry for the December 2026 Monthly Theme-Based Challenge: Volunteers for a Better World.">
+  <title>Volunteers for a Better World — SSN YRC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f6ef;
+      --paper-deep: #f0eee5;
+      --white: #fffefa;
+      --ink: #263634;
+      --muted: #62706b;
+      --line: #dedfd4;
+      --red: #b83c43;
+      --red-dark: #922f37;
+      --red-wash: #f6e8e4;
+      --teal: #456f68;
+      --teal-wash: #e6eee8;
+      --sage: #99ad96;
+      --serif: "DM Serif Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --shadow: 0 18px 50px rgb(38 54 52 / 8%);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #337c70;
+      outline-offset: 3px;
+    }
+    ::selection { background: #e9c2bd; color: var(--ink); }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--red-dark);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 20px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h2 { margin-bottom: 15px; font-size: clamp(2.15rem, 4vw, 3.2rem); line-height: 1.12; letter-spacing: -.025em; }
+    .section-intro { max-width: 610px; margin-bottom: 36px; color: var(--muted); }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgb(38 54 52 / 8%);
+      background: rgb(248 246 239 / 94%);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid #dcb4ae;
+      border-radius: 50%;
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+    }
+    .brand-name { display: grid; line-height: 1.15; }
+    .brand-name strong { font-size: .88rem; letter-spacing: .03em; }
+    .brand-name span { margin-top: 4px; color: var(--muted); font-size: .66rem; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: #4c5a56; font-size: .84rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--red-dark); }
+    .nav-cta, .button-primary {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--red);
+      color: white;
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      cursor: pointer;
+    }
+    .nav-cta:hover, .button-primary:hover { transform: translateY(-2px); background: var(--red-dark); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 58px 0 68px;
+      background: #203d38;
+      color: #fbf8ef;
+      isolation: isolate;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: -470px;
+      right: -165px;
+      width: 1020px;
+      height: 1020px;
+      border: 1px solid rgb(239 226 196 / 13%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      right: 2%;
+      bottom: -420px;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgb(239 226 196 / 12%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero-grid { position: relative; display: grid; min-height: 555px; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 40px; }
+    .entry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 27px;
+      padding: 8px 13px;
+      border: 1px solid rgb(255 246 230 / 27%);
+      border-radius: 999px;
+      background: rgb(255 246 230 / 8%);
+      color: #f8d7b4;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .025em;
+    }
+    .entry-badge svg { width: 15px; height: 15px; }
+    .hero .eyebrow { color: #f0bf7a; }
+    .hero h1 { max-width: 660px; margin: 20px 0 20px; font-size: clamp(3.5rem, 7vw, 6.2rem); line-height: .92; letter-spacing: -.055em; }
+    .hero h1 em { color: #f2bf75; font-style: normal; }
+    .hero-subtitle { max-width: 530px; margin-bottom: 21px; color: #d3ddd3; font-size: 1.03rem; }
+    .hero-tagline { max-width: 510px; margin-bottom: 27px; padding-left: 13px; border-left: 2px solid #d67066; color: #fbf8ef; font-size: .83rem; font-weight: 600; }
+    .hero-tagline span { display: block; margin-top: 4px; color: #a9c5b5; font-size: .77rem; font-weight: 500; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; }
+    .hero .button-primary { background: #f1c27e; color: #243d37; }
+    .hero .button-primary:hover { background: #ffdda5; }
+    .hero .text-link { color: #f6f2e8; }
+    .hero .text-link:hover { color: #f2bf75; }
+    .hero-art { position: relative; min-height: 465px; display: grid; place-items: center; }
+    .art-halo { position: absolute; width: min(100%, 420px); aspect-ratio: 1; border-radius: 50%; background: #e3b878; box-shadow: 0 0 0 18px rgb(227 184 120 / 9%), 0 0 0 42px rgb(227 184 120 / 5%); }
+    .art-halo::before, .art-halo::after { position: absolute; border: 1px solid rgb(36 61 55 / 32%); border-radius: 50%; content: ""; }
+    .art-halo::before { inset: 16px; }
+    .art-halo::after { inset: 37px; border-style: dashed; opacity: .7; }
+    .art-note {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border: 1px solid rgb(38 54 52 / 6%);
+      border-radius: 999px;
+      background: #fffaf0;
+      box-shadow: var(--shadow);
+      font-size: .76rem;
+      font-weight: 700;
+    }
+    .art-note span { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--teal-wash); color: var(--teal); }
+    .art-note.note-one { top: 59px; left: -8px; transform: rotate(-5deg); }
+    .art-note.note-two { right: -13px; bottom: 69px; transform: rotate(4deg); }
+    .art-note.note-two span { background: var(--red-wash); color: var(--red); }
+    .hero-illustration { position: relative; z-index: 1; width: 82%; max-width: 365px; filter: drop-shadow(0 13px 15px rgb(54 71 60 / 10%)); animation: illustration-float 5s ease-in-out infinite; }
+    .hero-stamp { position: absolute; z-index: 2; right: 7px; top: 43px; display: grid; width: 83px; height: 83px; place-content: center; border: 1px solid rgb(255 250 240 / 75%); border-radius: 50%; background: #b83c43; color: #fffaf0; text-align: center; transform: rotate(10deg); }
+    .hero-stamp strong { font: 1.43rem/.95 var(--serif); }
+    .hero-stamp span { margin-top: 5px; font-size: .55rem; font-weight: 700; letter-spacing: .1em; }
+    .hero-index { position: absolute; right: 0; bottom: 9px; color: #9cb4a7; font-size: .68rem; font-weight: 700; letter-spacing: .16em; }
+    .kindness-ticker { overflow: hidden; border-bottom: 1px solid #e6d4bf; background: #f0c27e; color: #29423b; }
+    .ticker-track { display: flex; width: max-content; align-items: center; gap: 27px; padding: 13px 0; animation: ticker-scroll 38s linear infinite; }
+    .ticker-track span { font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .ticker-track b { color: var(--red); font-size: .9rem; }
+    .kindness-ticker:hover .ticker-track { animation-play-state: paused; }
+    .spark-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 19px; padding: 12px 13px; border: 1px solid #ecd7aa; border-radius: 13px; background: #fff8e9; }
+    .spark-copy { display: flex; min-width: 0; align-items: center; gap: 10px; }
+    .spark-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #f3e5c4; color: #855b27; font-size: 1rem; }
+    .spark-copy p { margin: 0; color: #5d5547; font-size: .72rem; line-height: 1.35; }
+    .spark-copy strong { display: block; margin-bottom: 2px; color: #4a4234; font-size: .7rem; }
+    .spark-button { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #dec68f; border-radius: 999px; background: #fffdf7; color: #5d4a2d; font-size: .67rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+    .spark-button:hover { transform: translateY(-1px); background: #f6e8c8; }
+    @keyframes ticker-scroll { to { transform: translateX(-50%); } }
+    @keyframes illustration-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+
+    .section { padding: 93px 0; }
+    .section-heading { max-width: 710px; margin-bottom: 42px; }
+    .story { border-block: 1px solid rgb(38 54 52 / 7%); background: #f2f1e9; }
+    .story-grid { display: grid; grid-template-columns: .76fr 1.24fr; gap: 75px; align-items: start; }
+    .story-lead { position: sticky; top: 116px; }
+    .story-lead blockquote { margin: 22px 0 0; padding-left: 18px; border-left: 2px solid var(--red); color: #4d625b; font-family: var(--serif); font-size: 1.18rem; line-height: 1.55; }
+    .story-lead blockquote cite { display: block; margin-top: 11px; color: var(--muted); font: 600 .72rem var(--sans); letter-spacing: .04em; }
+    .story-copy { color: #52615c; }
+    .story-copy p { margin-bottom: 17px; }
+    .story-copy strong { color: var(--ink); }
+    .theme-explorer { margin-top: 33px; }
+    .tab-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab-button {
+      min-height: 39px;
+      padding: 0 13px;
+      border: 1px solid #d7dcd3;
+      border-radius: 999px;
+      background: transparent;
+      color: #53625d;
+      font-size: .75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .tab-button[aria-selected="true"] { border-color: var(--teal); background: var(--teal); color: white; }
+    .tab-panel { min-height: 174px; padding: 22px 24px; border: 1px solid #e0e3d9; border-radius: 17px; background: var(--white); }
+    .tab-panel h3 { margin-bottom: 7px; font-size: 1.45rem; }
+    .tab-panel p { margin-bottom: 14px; color: var(--muted); font-size: .88rem; }
+    .reflection { padding-top: 12px; border-top: 1px solid #e8e9e1; color: var(--red-dark); font-size: .81rem; font-weight: 600; }
+    .reflection b { color: var(--ink); }
+
+    .day-story { padding: 75px 0; background: #fffdf7; }
+    .day-story-card { display: grid; grid-template-columns: 220px 1fr; overflow: hidden; border: 1px solid #e7e1d3; border-radius: 22px; background: #fffefa; box-shadow: var(--shadow); }
+    .day-date { display: flex; flex-direction: column; justify-content: space-between; padding: 28px; background: #a63d42; color: #fff7eb; }
+    .day-date .eyebrow { color: #f3d09d; }
+    .day-date-number { margin: 15px 0 0; font: 5rem/.9 var(--serif); letter-spacing: -.05em; }
+    .day-date-month { display: block; margin-top: 9px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
+    .day-date-note { margin: 20px 0 0; color: #f4dcd1; font-size: .73rem; }
+    .day-story-copy { padding: 34px 39px; }
+    .day-story-copy h2 { margin: 8px 0 14px; font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+    .day-story-copy p { margin-bottom: 13px; color: #586760; font-size: .9rem; }
+    .day-story-copy p:last-child { margin-bottom: 0; }
+    .day-callout { display: flex; align-items: flex-start; gap: 12px; margin-top: 19px; padding: 14px 16px; border-left: 3px solid #7f9b7a; border-radius: 0 11px 11px 0; background: #edf2e9; color: #40574d; font-size: .82rem; }
+    .day-callout strong { color: #29443a; }
+
+    .ways-section { background: #f1f0e8; }
+    .ways-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .ways-heading .section-intro { max-width: 520px; margin-bottom: 0; }
+    .ways-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .way-card { min-height: 250px; padding: 21px 19px; border: 1px solid #e1e2d8; border-radius: 17px; background: #fffefa; transition: transform .2s, box-shadow .2s; }
+    .way-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .way-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 16px; border-radius: 14px; background: #e6eee8; color: #3e6c5e; font-size: 1.15rem; }
+    .way-card:nth-child(2) .way-icon { background: #f6e8e4; color: #a33b40; }
+    .way-card:nth-child(3) .way-icon { background: #f5ebd4; color: #805c27; }
+    .way-card:nth-child(4) .way-icon { background: #e9e8f1; color: #5a5a80; }
+    .way-card h3 { margin-bottom: 8px; font-size: 1.32rem; }
+    .way-card p { margin-bottom: 12px; color: var(--muted); font-size: .77rem; line-height: 1.5; }
+    .way-card ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .way-card li { position: relative; padding-left: 14px; color: #40514a; font-size: .73rem; line-height: 1.4; }
+    .way-card li::before { position: absolute; top: .56em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--red); content: ""; }
+    .ways-footnote { margin: 20px 0 0; color: #5d6b62; font-size: .78rem; }
+    .ways-footnote a { color: var(--red-dark); font-weight: 700; text-underline-offset: 3px; }
+
+    .ripple-path { overflow: hidden; position: relative; background: #fffdf7; }
+    .ripple-path::before { position: absolute; top: 125px; left: 0; width: 100%; border-top: 1px dashed #d6c6a9; content: ""; }
+    .path-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .path-step { position: relative; padding: 0 20px 21px; }
+    .path-number { display: grid; width: 58px; height: 58px; place-items: center; margin-bottom: 21px; border: 5px solid #fffdf7; border-radius: 50%; background: #e6eee8; color: #315d50; font: 1.35rem var(--serif); box-shadow: 0 0 0 1px #cfdbd0; }
+    .path-step:nth-child(2) .path-number { background: #f6e8e4; color: var(--red-dark); box-shadow: 0 0 0 1px #e6c9c4; }
+    .path-step:nth-child(3) .path-number { background: #f5ebd4; color: #805c27; box-shadow: 0 0 0 1px #e8d8b8; }
+    .path-step .eyebrow { font-size: .65rem; }
+    .path-step h3 { margin: 8px 0; font-size: 1.6rem; }
+    .path-step p { max-width: 320px; margin: 0; color: var(--muted); font-size: .83rem; }
+    .path-prompt { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 25px; padding: 20px 24px; border-radius: 15px; background: #203d38; color: #f8f6ef; }
+    .path-prompt p { margin: 0; color: #e3e8df; font-size: .87rem; }
+    .path-prompt strong { color: #f1c27e; }
+    .path-prompt a { flex: 0 0 auto; color: #f1c27e; font-size: .8rem; font-weight: 700; text-decoration: none; }
+    .path-prompt a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .creative-section { background: #e9eee6; }
+    .creative-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 55px; }
+    .creative-lead h2 { margin-bottom: 14px; }
+    .creative-lead p { color: #53635b; font-size: .9rem; }
+    .creative-note { margin-top: 20px; padding: 15px 17px; border-left: 2px solid var(--red); background: rgb(255 254 250 / 75%); color: #485c51; font: 1.04rem/1.5 var(--serif); }
+    .creative-note span { display: block; margin-top: 7px; color: #65756a; font: 600 .68rem var(--sans); letter-spacing: .05em; text-transform: uppercase; }
+    .creative-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .creative-card { min-height: 126px; padding: 18px; border: 1px solid #dce4d9; border-radius: 15px; background: #fffefa; }
+    .creative-card span { display: block; margin-bottom: 8px; color: var(--red-dark); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .creative-card h3 { margin-bottom: 5px; font-size: 1.22rem; }
+    .creative-card p { margin: 0; color: var(--muted); font-size: .75rem; }
+
+    .pledge-section { background: var(--paper); }
+    .pledge-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .session-count { display: flex; flex: 0 0 auto; align-items: center; gap: 13px; padding: 12px 17px; border: 1px solid #e5d6cc; border-radius: 15px; background: #fff9f5; }
+    .count-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--red-wash); color: var(--red); }
+    .count-icon svg { width: 19px; height: 19px; }
+    .count-copy { display: grid; line-height: 1.2; }
+    .count-number { color: var(--red-dark); font-family: var(--serif); font-size: 1.55rem; }
+    .count-label { color: var(--muted); font-size: .65rem; }
+    .pledge-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 29px; }
+    .pledge-form, .board { border: 1px solid #e5e3d9; border-radius: 21px; background: var(--white); box-shadow: 0 8px 26px rgb(38 54 52 / 4%); }
+    .pledge-form { padding: 27px; }
+    .pledge-form h3, .board h3 { margin-bottom: 5px; font-size: 1.55rem; }
+    .form-intro { margin-bottom: 20px; color: var(--muted); font-size: .82rem; }
+    .field { display: grid; gap: 6px; margin-bottom: 15px; }
+    .field label { color: #44524e; font-size: .75rem; font-weight: 700; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 45px;
+      padding: 10px 12px;
+      border: 1px solid #d9ddd5;
+      border-radius: 10px;
+      background: #fffefa;
+      color: var(--ink);
+      font-size: .84rem;
+    }
+    .field input::placeholder { color: #929b93; }
+    .button-primary.full { width: 100%; margin-top: 3px; }
+    .form-error { margin: 10px 0 0; color: var(--red-dark); font-size: .76rem; font-weight: 600; }
+    .form-note { margin: 12px 0 0; color: var(--muted); font-size: .69rem; text-align: center; }
+    .board { padding: 26px; }
+    .board-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .board-top p { margin: 0; color: var(--muted); font-size: .77rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
+    .filter-button { padding: 6px 11px; border: 1px solid #e0e2d9; border-radius: 999px; background: transparent; color: #586760; font-size: .7rem; font-weight: 700; cursor: pointer; }
+    .filter-button[aria-pressed="true"] { border-color: #c9d9cf; background: var(--teal-wash); color: #315d54; }
+    .pledge-list { display: grid; gap: 10px; }
+    .pledge-card { display: grid; grid-template-columns: 37px 1fr auto; align-items: center; gap: 12px; padding: 13px; border: 1px solid #ecece4; border-radius: 13px; animation: card-in .3s ease both; }
+    .pledge-avatar { display: grid; width: 37px; height: 37px; place-items: center; border-radius: 12px; background: var(--teal-wash); color: var(--teal); font-size: .91rem; }
+    .pledge-card:nth-child(even) .pledge-avatar { background: var(--red-wash); color: var(--red-dark); }
+    .pledge-text { margin: 0; color: #394944; font-size: .81rem; line-height: 1.4; }
+    .pledge-meta { color: var(--muted); font-size: .66rem; white-space: nowrap; }
+    .empty-state { padding: 22px 10px; color: var(--muted); font-size: .85rem; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+    .closing { padding: 0 0 88px; }
+    .closing-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 37px 43px; border-radius: 23px; background: #e8eee6; }
+    .closing-card::after { position: absolute; top: -110px; right: 155px; width: 250px; height: 250px; border: 1px solid #cad6c9; border-radius: 50%; content: ""; }
+    .closing-copy { position: relative; z-index: 1; max-width: 600px; }
+    .closing-copy h2 { margin: 8px 0; font-size: clamp(1.8rem, 3.4vw, 2.55rem); }
+    .closing-copy p { margin: 0; color: #56665f; font-size: .88rem; }
+    .closing-card .button-primary { position: relative; z-index: 1; flex: 0 0 auto; background: var(--teal); }
+    .closing-card .button-primary:hover { background: #345b54; }
+
+    footer { padding: 33px 0; border-top: 1px solid var(--line); background: #f1efe7; }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-bottom: 23px; }
+    .footer-mottos { display: flex; flex-wrap: wrap; gap: 9px 23px; color: #44554f; font-family: var(--serif); font-size: 1rem; }
+    .footer-mark { color: var(--red-dark); font-size: .77rem; font-weight: 700; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 17px; border-top: 1px solid #deded3; color: var(--muted); font-size: .7rem; }
+    .footer-bottom p { margin: 0; }
+    .footer-bottom a { text-decoration-color: #a7b3a8; text-underline-offset: 3px; }
+
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @keyframes card-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 850px) {
+      .nav-links { gap: 17px; }
+      .hero-grid { min-height: 480px; gap: 20px; }
+      .hero h1 { font-size: clamp(3.35rem, 7.5vw, 5.25rem); }
+      .hero-art { min-height: 390px; }
+      .story-grid { gap: 42px; }
+      .ways-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .day-story-card { grid-template-columns: 180px 1fr; }
+      .creative-layout { gap: 30px; }
+      .pledge-layout { grid-template-columns: .9fr 1.1fr; gap: 17px; }
+      .pledge-form, .board { padding: 21px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 36px, 540px); }
+      .nav { min-height: 67px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .75rem; }
+      .nav-links a:nth-child(-n+2) { display: none; }
+      .nav-cta { min-height: 38px; padding-inline: 13px; font-size: .75rem; }
+      .hero { padding: 48px 0 55px; }
+      .hero-grid { min-height: 0; grid-template-columns: 1fr; gap: 3px; }
+      .hero h1 { max-width: 520px; font-size: clamp(3.35rem, 13vw, 5rem); }
+      .hero-art { min-height: 320px; margin-top: 5px; }
+      .art-halo { width: 275px; }
+      .hero-illustration { width: 69%; max-width: 260px; }
+      .art-note.note-one { top: 23px; left: 0; }
+      .art-note.note-two { right: 0; bottom: 28px; }
+      .hero-stamp { top: 14px; right: 7px; width: 69px; height: 69px; }
+      .hero-stamp strong { font-size: 1.2rem; }
+      .hero-index { bottom: 0; }
+      .section { padding: 68px 0; }
+      .section-intro { margin-bottom: 28px; }
+      .story-grid { grid-template-columns: 1fr; gap: 28px; }
+      .story-lead { position: static; }
+      .story-lead blockquote { max-width: 480px; }
+      .day-story { padding: 54px 0; }
+      .day-story-card { grid-template-columns: 1fr; }
+      .day-date { min-height: 170px; flex-direction: row; align-items: center; gap: 20px; padding: 20px 24px; }
+      .day-date > div:last-child { margin-left: auto; }
+      .day-date-number { margin: 0; font-size: 4rem; }
+      .day-date-note { max-width: 130px; margin: 0; text-align: right; }
+      .day-story-copy { padding: 25px 23px; }
+      .ways-heading { align-items: flex-start; flex-direction: column; gap: 0; }
+      .ways-grid { gap: 10px; }
+      .way-card { min-height: 0; padding: 18px 15px; }
+      .ripple-path::before { top: 121px; left: 28px; width: 1px; height: calc(100% - 230px); border-top: 0; border-left: 1px dashed #d6c6a9; }
+      .path-grid { grid-template-columns: 1fr; gap: 9px; }
+      .path-step { display: grid; grid-template-columns: 58px 1fr; column-gap: 16px; padding: 0 0 15px; }
+      .path-number { grid-row: span 3; margin-bottom: 0; }
+      .path-step .eyebrow { align-self: end; }
+      .path-step h3 { margin: 3px 0; }
+      .path-prompt { align-items: flex-start; flex-direction: column; gap: 11px; }
+      .creative-layout { grid-template-columns: 1fr; gap: 22px; }
+      .pledge-heading { align-items: start; flex-direction: column; }
+      .session-count { align-self: flex-start; }
+      .pledge-layout { grid-template-columns: 1fr; }
+      .closing { padding-bottom: 62px; }
+      .closing-card { align-items: flex-start; flex-direction: column; padding: 29px 25px; }
+      .closing-card::after { right: -100px; }
+      .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .footer-top { gap: 15px; }
+      .footer-mottos { gap: 7px 16px; font-size: .9rem; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand { gap: 8px; }
+      .brand-name strong { font-size: .78rem; }
+      .brand-name span { font-size: .59rem; }
+      .nav-links { gap: 9px; }
+      .day-date { gap: 12px; padding-inline: 18px; }
+      .day-date-note { font-size: .66rem; }
+      .ways-grid { grid-template-columns: 1fr; }
+      .way-card { display: grid; grid-template-columns: 42px 1fr; column-gap: 12px; }
+      .way-icon { grid-row: span 3; margin: 0; }
+      .way-card h3 { align-self: end; }
+      .way-card p, .way-card ul { grid-column: 2; }
+      .creative-grid { grid-template-columns: 1fr; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .spark-card { align-items: flex-start; flex-direction: column; }
+      .spark-button { align-self: flex-end; }
+      .pledge-card { grid-template-columns: 34px 1fr; }
+      .pledge-avatar { width: 34px; height: 34px; }
+      .pledge-meta { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="SSN Youth Red Cross home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name"><strong>SSN YOUTH RED CROSS</strong><span>December 2026 · Theme Challenge</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#theme">The theme</a>
+        <a href="#ways">Ways to help</a>
+        <a href="#pledge">Kindness ripple</a>
+        <a class="nav-cta" href="#pledge">Make a pledge <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid wrap">
+        <div class="hero-copy reveal">
+          <div class="entry-badge">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 1.8 12.2 4l3.1-.1.8 3 2.5 1.8-1.1 2.9.9 3-2.7 1.5-1.1 2.9-3.1-.5L9 20l-2.4-2-3.1.4-.7-3L.3 13.5l1-2.9-.9-3L3 6.1l1.2-2.8 3 .5L10 1.8Z" transform="translate(0 -1)" fill="#b83c43"/><path d="m6.3 9.8 2.2 2.1 4.8-4.6" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Student-created website · December 2026 challenge
+          </div>
+          <div class="eyebrow">SSN Youth Red Cross · Monthly Theme-Based Challenge</div>
+          <h1>Volunteers for a <em>Better World</em></h1>
+          <p class="hero-subtitle">Spreading Kindness, Inspiring Change. A celebration of the people who show up, lend a hand, and make belonging feel possible.</p>
+          <p class="hero-tagline">Show Your Talent as the Power of Youth <span>Small Acts. Big Impact. Together for a Better World.</span></p>
+          <div class="hero-actions">
+            <a class="button-primary" href="#pledge">Start a kindness ripple <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#theme">Explore the theme <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-label="Illustration of diverse volunteers caring for a growing plant" role="img">
+          <div class="art-halo" aria-hidden="true"></div>
+          <div class="art-note note-one"><span aria-hidden="true">♡</span> Give a little care</div>
+          <div class="art-note note-two"><span aria-hidden="true">✳</span> Grow change together</div>
+          <div class="hero-stamp" aria-hidden="true"><strong>12</strong><span>DECEMBER<br>2026</span></div>
+          <svg class="hero-illustration" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M180 110c-1-26 8-46 28-63" stroke="#456f68" stroke-width="7" stroke-linecap="round"/>
+            <path d="M202 66c-5-25 12-42 38-42 0 24-10 42-38 42Z" fill="#809d7e"/>
+            <path d="M185 87c-25-3-39-18-36-41 22 1 39 13 36 41Z" fill="#9db596"/>
+            <path d="M175 110c-16-19-36-24-54-12 9 21 28 30 54 12Z" fill="#68896d"/>
+            <path d="M148 195c9-30 20-54 34-75 13 21 25 45 34 75" stroke="#456f68" stroke-width="8" stroke-linecap="round"/>
+            <path d="M135 190h94l-13 83c-2 13-12 22-25 22h-18c-13 0-23-9-25-22l-13-83Z" fill="#c47d68"/>
+            <path d="M143 211h78" stroke="#d99c87" stroke-width="5" stroke-linecap="round"/>
+            <path d="M159 295c-19 8-32 19-38 35h-32c3-29 17-52 45-68l25 33Z" fill="#526f61"/>
+            <path d="M201 295c19 8 32 19 38 35h32c-3-29-17-52-45-68l-25 33Z" fill="#456f68"/>
+            <path d="M66 281c-2-31 13-53 40-59 8 25-2 49-40 59Z" fill="#89a789"/>
+            <path d="M82 287c-23-17-47-17-64 1 17 20 40 23 64-1Z" fill="#6f926f"/>
+            <path d="M77 298c-3-15-9-27-17-36" stroke="#456f68" stroke-width="4" stroke-linecap="round"/>
+            <path d="M295 282c2-31-13-53-40-59-8 25 2 49 40 59Z" fill="#89a789"/>
+            <path d="M279 288c23-17 47-17 64 1-17 20-40 23-64-1Z" fill="#6f926f"/>
+            <path d="M284 299c3-15 9-27 17-36" stroke="#456f68" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="74" cy="112" r="15" fill="#e1ae83"/>
+            <path d="M58 110c1-18 25-25 34-8-7-3-13-2-18 1-4 3-7 6-16 7Z" fill="#394943"/>
+            <path d="M42 184c1-29 10-46 31-46s31 17 31 46v22H42v-22Z" fill="#d9e3d7"/>
+            <path d="M55 150c6 8 13 11 19 11 7 0 14-4 20-11" stroke="#bfced0" stroke-width="4" stroke-linecap="round"/>
+            <path d="M55 202 43 252" stroke="#d9e3d7" stroke-width="15" stroke-linecap="round"/>
+            <path d="M92 202 108 245" stroke="#d9e3d7" stroke-width="15" stroke-linecap="round"/>
+            <path d="M39 255c-9 5-18 5-26 1" stroke="#e1ae83" stroke-width="10" stroke-linecap="round"/>
+            <path d="M111 248c6 6 14 8 22 5" stroke="#e1ae83" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="289" cy="112" r="15" fill="#855948"/>
+            <path d="M274 108c0-18 24-27 35-10-7-3-13-3-19 1-5 3-9 8-16 9Z" fill="#263634"/>
+            <path d="M257 184c1-29 10-46 31-46s31 17 31 46v22h-62v-22Z" fill="#b83c43"/>
+            <path d="M270 151c5 7 12 10 18 10 7 0 13-3 19-10" stroke="#cf696c" stroke-width="4" stroke-linecap="round"/>
+            <path d="m270 202-17 44" stroke="#b83c43" stroke-width="15" stroke-linecap="round"/>
+            <path d="m306 202 13 50" stroke="#b83c43" stroke-width="15" stroke-linecap="round"/>
+            <path d="M251 248c-6 7-14 9-22 6" stroke="#855948" stroke-width="10" stroke-linecap="round"/>
+            <path d="M321 256c8 5 17 5 25 0" stroke="#855948" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="180" cy="161" r="5" fill="#f3d9a8"/>
+            <path d="M109 75 113 84M105 80l10-2M257 101l8 3m-7 4 6-8M47 98l6-5m-4 12 6-9" stroke="#c58f66" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="hero-index" aria-hidden="true">SSN YRC&nbsp; / &nbsp;01—04</span>
+      </div>
+    </section>
+
+    <div class="kindness-ticker" aria-label="Little things that make a big difference">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Notice someone</span><b>✳</b><span>Share what you know</span><b>✳</b><span>Leave a place better</span><b>✳</b><span>Make room at the table</span><b>✳</b><span>Be the first to say hello</span><b>✳</b>
+        <span>Notice someone</span><b>✳</b><span>Share what you know</span><b>✳</b><span>Leave a place better</span><b>✳</b><span>Make room at the table</span><b>✳</b><span>Be the first to say hello</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="section story" id="theme">
+      <div class="story-grid wrap">
+        <div class="story-lead reveal">
+          <div class="eyebrow">The heart of the theme</div>
+          <h2>Kindness is where change begins.</h2>
+          <blockquote>
+            “The best way to find yourself is to lose yourself in the service of others.”
+            <cite>— Mahatma Gandhi</cite>
+          </blockquote>
+        </div>
+        <div class="story-copy reveal">
+          <p>Inspired by the spirit of <strong>International Volunteer Day</strong>, this theme is a reminder that service is not reserved for a special occasion—or a special kind of person. It starts whenever we choose to notice one another.</p>
+          <p>A patient conversation, a shared skill, a cleaner common space: everyday acts of kindness build trust and help a community thrive. When we make room for every voice and meet people with empathy, small gestures become <strong>lasting, inclusive change</strong>.</p>
+          <p>Volunteering is not only about giving time; it is also about sharing attention, skills, and hope. The best help begins with listening: learn what would actually be useful, respect people’s choices, and work alongside them rather than assuming what they need.</p>
+          <div class="theme-explorer">
+            <div class="tab-list" role="tablist" aria-label="Explore the dimensions of volunteerism">
+              <button class="tab-button" id="tab-kindness" type="button" role="tab" aria-selected="true" aria-controls="panel-theme" tabindex="0" data-tab="kindness">Everyday kindness</button>
+              <button class="tab-button" id="tab-community" type="button" role="tab" aria-selected="false" aria-controls="panel-theme" tabindex="-1" data-tab="community">Community care</button>
+              <button class="tab-button" id="tab-inclusion" type="button" role="tab" aria-selected="false" aria-controls="panel-theme" tabindex="-1" data-tab="inclusion">Inclusion &amp; empathy</button>
+              <button class="tab-button" id="tab-action" type="button" role="tab" aria-selected="false" aria-controls="panel-theme" tabindex="-1" data-tab="action">Inspiring action</button>
+            </div>
+            <div class="tab-panel" id="panel-theme" role="tabpanel" aria-labelledby="tab-kindness" tabindex="0">
+              <h3 id="tab-title">Everyday kindness</h3>
+              <p id="tab-description">Make someone feel seen: share your notes, check in on a friend, or offer your time without being asked.</p>
+              <div class="reflection"><b>Pause &amp; reflect:</b> What small kindness could brighten someone’s day today?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="day-story" aria-labelledby="day-story-title">
+      <div class="day-story-card wrap reveal">
+        <div class="day-date">
+          <div>
+            <div class="eyebrow">A day to celebrate service</div>
+            <p class="day-date-number">05<span class="day-date-month">DECEMBER</span></p>
+          </div>
+          <p class="day-date-note">International Volunteer Day</p>
+        </div>
+        <div class="day-story-copy">
+          <div class="eyebrow">From a global idea to a local act</div>
+          <h2 id="day-story-title">Volunteerism belongs to everyone.</h2>
+          <p>Observed around the world on 5 December, International Volunteer Day recognizes the people who give their time and effort to help others and strengthen their communities. It is also an invitation: notice the work already happening around you, appreciate the people behind it, and find a way to take part.</p>
+          <p>Here at SSN, that invitation can be wonderfully close to home. It might mean making a first-year student feel welcome, helping a friend catch up, joining a campus clean-up, or offering a skill to a community initiative. No single act can solve every challenge—but many people acting with care can create a culture where asking for help feels safe and offering it feels natural.</p>
+          <div class="day-callout"><span aria-hidden="true">♡</span><span><strong>A useful reminder:</strong> service is not about being a saviour. Ask, listen, and make the kind of contribution the people around you actually welcome.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ways-section" id="ways">
+      <div class="wrap">
+        <div class="ways-heading section-heading reveal">
+          <div>
+            <div class="eyebrow">Good can start right where you are</div>
+            <h2>Four places for a little more care.</h2>
+          </div>
+          <p class="section-intro">You do not need a title or a perfect plan. Start with one person, one shared space, or one small need you can meet.</p>
+        </div>
+        <div class="ways-grid">
+          <article class="way-card reveal">
+            <span class="way-icon" aria-hidden="true">⌂</span>
+            <h3>On campus</h3>
+            <p>Make everyday college life more welcoming and connected.</p>
+            <ul>
+              <li>Invite someone new into your group.</li>
+              <li>Leave a classroom or common area ready for the next person.</li>
+              <li>Share useful notes, materials, or directions.</li>
+            </ul>
+          </article>
+          <article class="way-card reveal">
+            <span class="way-icon" aria-hidden="true">♡</span>
+            <h3>In community</h3>
+            <p>Offer time with local people and groups already doing good work.</p>
+            <ul>
+              <li>Ask a neighbourhood group what support is useful.</li>
+              <li>Help organise or contribute to a community activity.</li>
+              <li>Share a practical skill with someone who wants to learn.</li>
+            </ul>
+          </article>
+          <article class="way-card reveal">
+            <span class="way-icon" aria-hidden="true">✳</span>
+            <h3>For the environment</h3>
+            <p>Care for shared places and make thoughtful habits easier to keep.</p>
+            <ul>
+              <li>Join a clean-up and sort waste responsibly.</li>
+              <li>Carry reusables and encourage friends without judgement.</li>
+              <li>Look after a campus garden or green space together.</li>
+            </ul>
+          </article>
+          <article class="way-card reveal">
+            <span class="way-icon" aria-hidden="true">☼</span>
+            <h3>With a peer</h3>
+            <p>Be a steady, respectful presence for someone in your circle.</p>
+            <ul>
+              <li>Listen without rushing to fix the problem.</li>
+              <li>Check in with a friend who has gone quiet.</li>
+              <li>Help someone find the right support when they ask.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="ways-footnote">Choose the act that fits the moment—and remember, <a href="#pledge">a small promise you can keep</a> is a wonderful place to begin.</p>
+      </div>
+    </section>
+
+    <section class="section ripple-path">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div class="eyebrow">How a small act travels</div>
+          <h2>Notice. Show up. Pass it on.</h2>
+          <p class="section-intro">Change rarely arrives all at once. It grows when care becomes something we practise, together.</p>
+        </div>
+        <div class="path-grid">
+          <article class="path-step reveal">
+            <span class="path-number" aria-hidden="true">01</span>
+            <span class="eyebrow">Pay attention</span>
+            <h3>Notice</h3>
+            <p>Look beyond your routine. Who is being left out? What shared space needs care? What have people said they need?</p>
+          </article>
+          <article class="path-step reveal">
+            <span class="path-number" aria-hidden="true">02</span>
+            <span class="eyebrow">Offer with respect</span>
+            <h3>Show up</h3>
+            <p>Ask before stepping in. Give the time or skill you can genuinely offer, and keep your promise—even when the gesture is small.</p>
+          </article>
+          <article class="path-step reveal">
+            <span class="path-number" aria-hidden="true">03</span>
+            <span class="eyebrow">Invite someone along</span>
+            <h3>Pass it on</h3>
+            <p>Share what you learned, thank the people already helping, and make it easier for another person to join the effort.</p>
+          </article>
+        </div>
+        <div class="path-prompt reveal">
+          <p><strong>A one-minute reflection:</strong> Think of one person or place you see every week. What is one kind, practical thing you could do for them?</p>
+          <a href="#pledge">Turn that thought into a pledge ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section creative-section">
+      <div class="creative-layout wrap">
+        <div class="creative-lead reveal">
+          <div class="eyebrow">A student challenge is a chance to create</div>
+          <h2>Let your talent tell the story.</h2>
+          <p>Kindness is something we do—and something we can help others notice. Use your own voice to show what service looks like in real life: the quiet effort, the shared laugh, the moment someone feels they belong.</p>
+          <div class="creative-note">Make it honest. Make it yours. Let it leave someone with one small idea they can carry into tomorrow.<span>One theme. Countless ways to express it.</span></div>
+        </div>
+        <div class="creative-grid">
+          <article class="creative-card reveal"><span>01 · Write</span><h3>A story or a poem</h3><p>Capture a moment of care, or imagine the conversation that could bring people together.</p></article>
+          <article class="creative-card reveal"><span>02 · Draw</span><h3>An illustration or poster</h3><p>Turn a feeling—welcome, solidarity, hope—into an image people can understand at a glance.</p></article>
+          <article class="creative-card reveal"><span>03 · Record</span><h3>A photo, film, or audio piece</h3><p>Show the small details of service: hands at work, a voice being heard, a place cared for.</p></article>
+          <article class="creative-card reveal"><span>04 · Imagine</span><h3>A campus kindness idea</h3><p>Design a simple invitation that helps classmates take part and keep the good going.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pledge-section" id="pledge">
+      <div class="wrap">
+        <div class="pledge-heading section-heading reveal">
+          <div>
+            <div class="eyebrow">A little promise, a lot of possibility</div>
+            <h2>Start a kindness ripple.</h2>
+            <p class="section-intro">Choose one small thing you can do. Add it to our campus board and let a good idea travel.</p>
+          </div>
+          <div class="session-count" aria-label="Pledges added this session">
+            <span class="count-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.3C19.5 15.6 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12h4l2-3 3.2 6 2-3H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="count-copy"><span class="count-number" id="pledge-count" aria-live="polite">0</span><span class="count-label">pledges added this visit</span></span>
+          </div>
+        </div>
+        <div class="pledge-layout">
+          <form class="pledge-form reveal" id="pledge-form">
+            <h3>Make your pledge</h3>
+            <p class="form-intro">No big promises needed. Start with one doable act.</p>
+            <div class="spark-card">
+              <div class="spark-copy">
+                <span class="spark-icon" aria-hidden="true">✳</span>
+                <p><strong>Need a little inspiration?</strong><span id="spark-status" aria-live="polite">A kind idea is just a tap away.</span></p>
+              </div>
+              <button class="spark-button" id="spark-button" type="button">Surprise me ↗</button>
+            </div>
+            <div class="field">
+              <label for="pledge-idea">I’ll try to…</label>
+              <select id="pledge-idea">
+                <option value="">Choose an idea or write your own</option>
+                <option value="Welcome someone new into my circle.">Welcome someone new into my circle.</option>
+                <option value="Share my notes or skills with a classmate.">Share my notes or skills with a classmate.</option>
+                <option value="Pick up litter and leave a place better.">Pick up litter and leave a place better.</option>
+                <option value="Check in and really listen to a friend.">Check in and really listen to a friend.</option>
+                <option value="Help a neighbour or community member this week.">Help a neighbour or community member this week.</option>
+                <option value="Thank someone whose kindness made a difference.">Thank someone whose kindness made a difference.</option>
+                <option value="Share a skill that could make someone’s day easier.">Share a skill that could make someone’s day easier.</option>
+                <option value="Make space for someone who feels left out.">Make space for someone who feels left out.</option>
+                <option value="other">Write my own pledge…</option>
+              </select>
+            </div>
+            <div class="field" id="custom-field" hidden>
+              <label for="pledge-custom">Your small act</label>
+              <input id="pledge-custom" type="text" maxlength="120" placeholder="One kind thing I can do is…" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="pledge-category">Where will your ripple begin?</label>
+              <select id="pledge-category">
+                <option>Campus</option>
+                <option>Community</option>
+                <option>Environment</option>
+                <option>Peer Support</option>
+              </select>
+            </div>
+            <button class="button-primary full" type="submit">Add my pledge <span aria-hidden="true">→</span></button>
+            <p class="form-error" id="pledge-error" role="alert" hidden></p>
+            <p class="form-note">Your pledge stays right here in this visit—no sign-up needed.</p>
+          </form>
+
+          <div class="board reveal">
+            <div class="board-top">
+              <div><h3>Our ripple board</h3><p>Small acts, shared with care.</p></div>
+              <span class="sr-only" id="board-status" aria-live="polite"></span>
+            </div>
+            <div class="filters" role="group" aria-label="Filter pledges by category">
+              <button class="filter-button" type="button" aria-pressed="true" data-filter="All">All</button>
+              <button class="filter-button" type="button" aria-pressed="false" data-filter="Campus">Campus</button>
+              <button class="filter-button" type="button" aria-pressed="false" data-filter="Community">Community</button>
+              <button class="filter-button" type="button" aria-pressed="false" data-filter="Environment">Environment</button>
+              <button class="filter-button" type="button" aria-pressed="false" data-filter="Peer Support">Peer support</button>
+            </div>
+            <div class="pledge-list" id="pledge-list" aria-live="polite" aria-relevant="additions">
+              <div class="empty-state" id="empty-state">Your kindness could be the first ripple. Add a pledge to begin.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing wrap reveal">
+      <div class="closing-card">
+        <div class="closing-copy">
+          <div class="eyebrow">Make room for good to grow</div>
+          <h2>The world gets better when we do.</h2>
+          <p>Your time, your talent, your kindness—every contribution matters. Let’s make this a campus where everyone can make a difference.</p>
+        </div>
+        <a class="button-primary" href="#pledge">Add your ripple <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span class="brand-name"><strong>SSN YOUTH RED CROSS</strong><span>Sri Sivasubramaniya Nadar College of Engineering</span></span>
+        </div>
+        <div class="footer-mark">Kalavakkam · December 2026</div>
+      </div>
+      <div class="footer-mottos" aria-label="SSN Youth Red Cross mottos">
+        <span>Let Your Talent Inspire Humanity</span>
+        <span>One Theme. One Campus. Countless Talents</span>
+        <span>Serve with Humanity. Lead with Compassion.</span>
+      </div>
+      <div class="footer-bottom">
+        <p>Original student-created website submission for the SSN YRC December 2026 Monthly Theme-Based Challenge.</p>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const tabContent = {
+        kindness: {
+          title: "Everyday kindness",
+          description: "Make someone feel seen: share your notes, check in on a friend, or offer your time without being asked.",
+          reflection: "What small kindness could brighten someone’s day today?"
+        },
+        community: {
+          title: "Community care",
+          description: "Notice what your neighbourhood needs. Join a clean-up, share a useful skill, or lend a hand to a local initiative.",
+          reflection: "Where could a little of your time make a real difference nearby?"
+        },
+        inclusion: {
+          title: "Inclusion & empathy",
+          description: "Listen with curiosity, invite someone into the conversation, and help make shared spaces welcoming for everyone.",
+          reflection: "Whose perspective could you make more room for?"
+        },
+        action: {
+          title: "Inspiring action",
+          description: "Good ideas grow when they’re shared. Celebrate a volunteer, invite a friend to join you, and lead by doing.",
+          reflection: "What good habit could you help your friends start?"
+        }
+      };
+      const tabButtons = [...document.querySelectorAll(".tab-button")];
+      const tabPanel = document.querySelector("#panel-theme");
+      const tabTitle = document.querySelector("#tab-title");
+      const tabDescription = document.querySelector("#tab-description");
+      const reflection = document.querySelector(".reflection");
+
+      function selectTab(button) {
+        const content = tabContent[button.dataset.tab];
+        tabButtons.forEach((tab) => {
+          const selected = tab === button;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        tabPanel.setAttribute("aria-labelledby", button.id);
+        tabTitle.textContent = content.title;
+        tabDescription.textContent = content.description;
+        reflection.innerHTML = `<b>Pause &amp; reflect:</b> ${content.reflection}`;
+      }
+
+      tabButtons.forEach((button, index) => {
+        button.addEventListener("click", () => selectTab(button));
+        button.addEventListener("keydown", (event) => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const next = event.key === "Home" ? 0
+            : event.key === "End" ? tabButtons.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + tabButtons.length) % tabButtons.length;
+          tabButtons[next].focus();
+          selectTab(tabButtons[next]);
+        });
+      });
+
+      const form = document.querySelector("#pledge-form");
+      const idea = document.querySelector("#pledge-idea");
+      const sparkButton = document.querySelector("#spark-button");
+      const sparkStatus = document.querySelector("#spark-status");
+      const customField = document.querySelector("#custom-field");
+      const customInput = document.querySelector("#pledge-custom");
+      const categoryInput = document.querySelector("#pledge-category");
+      const pledgeError = document.querySelector("#pledge-error");
+      const pledgeList = document.querySelector("#pledge-list");
+      const emptyState = document.querySelector("#empty-state");
+      const pledgeCount = document.querySelector("#pledge-count");
+      const boardStatus = document.querySelector("#board-status");
+      const filterButtons = [...document.querySelectorAll(".filter-button")];
+      let pledges = [];
+      let activeFilter = "All";
+
+      idea.addEventListener("change", () => {
+        const isCustom = idea.value === "other";
+        customField.hidden = !isCustom;
+        if (isCustom) customInput.focus();
+      });
+
+      const kindnessSparks = [
+        { text: "Welcome someone new into my circle.", category: "Campus" },
+        { text: "Share my notes or skills with a classmate.", category: "Peer Support" },
+        { text: "Pick up litter and leave a place better.", category: "Environment" },
+        { text: "Check in and really listen to a friend.", category: "Peer Support" },
+        { text: "Help a neighbour or community member this week.", category: "Community" },
+        { text: "Thank someone whose kindness made a difference.", category: "Campus" },
+        { text: "Share a skill that could make someone’s day easier.", category: "Community" },
+        { text: "Make space for someone who feels left out.", category: "Peer Support" }
+      ];
+      let previousSpark = -1;
+      sparkButton.addEventListener("click", () => {
+        let nextSpark = Math.floor(Math.random() * kindnessSparks.length);
+        if (kindnessSparks.length > 1 && nextSpark === previousSpark) {
+          nextSpark = (nextSpark + 1) % kindnessSparks.length;
+        }
+        previousSpark = nextSpark;
+        const spark = kindnessSparks[nextSpark];
+        idea.value = spark.text;
+        categoryInput.value = spark.category;
+        customField.hidden = true;
+        pledgeError.hidden = true;
+        sparkStatus.textContent = `Try this: ${spark.text}`;
+      });
+
+      function renderPledges() {
+        pledgeList.querySelectorAll(".pledge-card").forEach((card) => card.remove());
+        const visiblePledges = pledges.filter((pledge) => activeFilter === "All" || pledge.category === activeFilter);
+        emptyState.hidden = visiblePledges.length > 0;
+        emptyState.textContent = pledges.length && !visiblePledges.length
+          ? `No pledges in ${activeFilter} yet. Be the first to add one.`
+          : "Your kindness could be the first ripple. Add a pledge to begin.";
+        visiblePledges.forEach((pledge) => {
+          const card = document.createElement("article");
+          card.className = "pledge-card";
+          const avatar = document.createElement("span");
+          avatar.className = "pledge-avatar";
+          avatar.setAttribute("aria-hidden", "true");
+          avatar.textContent = "♡";
+          const text = document.createElement("p");
+          text.className = "pledge-text";
+          text.textContent = pledge.text;
+          const meta = document.createElement("span");
+          meta.className = "pledge-meta";
+          meta.textContent = pledge.category;
+          card.append(avatar, text, meta);
+          pledgeList.append(card);
+        });
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = idea.value === "other" ? customInput.value.trim() : idea.value;
+        if (!text) {
+          pledgeError.textContent = "Choose an idea or write a small act before adding your pledge.";
+          pledgeError.hidden = false;
+          (idea.value === "other" ? customInput : idea).focus();
+          return;
+        }
+        pledgeError.hidden = true;
+        pledges.unshift({ text, category: categoryInput.value });
+        pledgeCount.textContent = String(pledges.length);
+        boardStatus.textContent = `Pledge added: ${text} Category: ${categoryInput.value}.`;
+        activeFilter = "All";
+        filterButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === "All")));
+        renderPledges();
+        form.reset();
+        customField.hidden = true;
+      });
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          filterButtons.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+          renderPledges();
+        });
+      });
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
